@@ -62,6 +62,18 @@ input,select,textarea{display:block;width:100%;font:16px Montserrat,sans-serif;p
 form .btn{width:100%;background:#fff;color:var(--uva)}
 .nota{font-size:13px;margin-top:12px;text-align:center}
 .final{position:relative;overflow:hidden}
+.ico.regalo{width:66px;height:66px}
+.banda{background:#fff;padding:14px}.banda img{aspect-ratio:4/5;object-fit:cover}
+#cuentaRegalo{position:fixed;inset:0;margin:auto;width:min(84vw,400px);height:fit-content;max-height:none;padding:22px;border:0;overflow:visible;background:var(--uva);color:#fff;text-align:center}
+#cuentaRegalo::backdrop{background:#000000bf}
+#cuentaRegalo[open]{animation:sube .35s both}
+.marco{border:1px solid #fff;padding:22px 12px 26px}
+.marco h3{font-weight:500;font-size:18px;margin-top:20px}
+.marco .dato{font-size:clamp(14px,4.2vw,18px);user-select:all;-webkit-user-select:all}
+.copiar{font:500 13px Montserrat,sans-serif;color:#fff;background:#ffffff26;border:1px solid #ffffff80;border-radius:20px;padding:9px 20px;margin-top:8px;cursor:pointer}
+#cerrarRegalo{position:absolute;right:-8px;top:-52px;width:48px;height:48px;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+#cerrarRegalo svg{width:30px;height:30px;stroke-width:3}
+.copiar:focus-visible,#cerrarRegalo:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
 .frase{padding:72px 34px}.frase p{border:solid #ffffff99;border-width:1px 0;padding:28px 0;font-size:18px}
 .frase b{font-weight:500;display:block;font-size:22px}
 #fotos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 11%;scrollbar-width:none;background:#fff}
@@ -127,6 +139,12 @@ form .btn{width:100%;background:#fff;color:var(--uva)}
   <h2>Quiero ver tus fotos</h2><p style="margin-top:14px">Pueden subir todas sus fotos del evento a mi álbum compartido</p>
   <a class="btn" target="_blank" rel="noopener" href="https://photos.app.goo.gl/u3rDRPFaKar8u4BK7">Ir al álbum</a>
 </section>
+<section class="uva">
+  <svg class="ico regalo" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M2 8l10-3 10 3-10 3z"/><path pathLength="100" d="M2 8v3l10 3 10-3V8M12 11v3"/><path pathLength="100" d="M3.500 11.500V19l8.500 3 8.500-3v-7.500M12 14v8"/><path pathLength="100" d="M7 6.500l10 3M17 6.500l-10 3M7.500 12.700v7.700M16.500 12.700v7.700"/><path pathLength="100" d="M12 6C9 6 6 5 6.500 3S10.500 2 12 6C13.500 2 17 1 17.500 3S15 6 12 6z"/></svg>
+  <h2>Regalo</h2><p style="margin-top:12px">NADA ES MÁS IMPORTANTE QUE TU PRESENCIA, PERO SI DESEAS HACERME UN REGALO SERÁ RECIBIDO CON MUCHO AMOR, TAMBIÉN PUEDES HACERLO EN LA SIGUIENTE CUENTA</p>
+  <button class="btn" id="verCuenta" type="button">Ver cuenta</button>
+</section>
+<div class="banda"><img src="img/foto3.jpg" width="1000" height="1500" loading="lazy" alt="Rocio sentada en una escalera"></div>
 <section class="uva frase" style="padding-bottom:20px"><p>PREPARATE PARA UNA NOCHE<b>¡INOLVIDABLE!</b></p></section>
 <section class="uva">
   <svg class="ico" viewBox="0 0 24 24"><path pathLength="100" d="M2 5h20v14H2zM2 5l10 8L22 5M2 19l7-8M22 19l-7-8"/></svg>
@@ -148,6 +166,17 @@ form .btn{width:100%;background:#fff;color:var(--uva)}
 </main>
 
 <div id="yt" aria-hidden="true"><div id="player"></div></div>
+<!-- ============ DATOS DEL REGALO ============ -->
+<dialog id="cuentaRegalo" aria-labelledby="tituloRegalo">
+  <button id="cerrarRegalo" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="marco">
+    <svg class="ico regalo" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M2 8l10-3 10 3-10 3z"/><path pathLength="100" d="M2 8v3l10 3 10-3V8M12 11v3"/><path pathLength="100" d="M3.500 11.500V19l8.500 3 8.500-3v-7.500M12 14v8"/><path pathLength="100" d="M7 6.500l10 3M17 6.500l-10 3M7.500 12.700v7.700M16.500 12.700v7.700"/><path pathLength="100" d="M12 6C9 6 6 5 6.500 3S10.500 2 12 6C13.500 2 17 1 17.500 3S15 6 12 6z"/></svg>
+    <h2 id="tituloRegalo">Regalo</h2>
+    <h3>ALIAS:</h3><p class="dato">Lili.veliz</p><button class="copiar" type="button">Copiar alias</button>
+    <h3>CBU:</h3><p class="dato">0140472603610652663860</p><button class="copiar" type="button">Copiar CBU</button>
+  </div>
+</dialog>
+
 <button id="musica" aria-label="Reproducir música" hidden><svg class="play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg><svg class="pausa" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 
 <script>
@@ -198,6 +227,16 @@ form.onsubmit=e=>{e.preventDefault();const v=n=>form.elements[n].value.trim();le
  else l=['¡Hola! Lamento avisar que *no podré asistir* 💛','','• *Nombre y apellido:* '+v('nombre')];
  if(v('deseos'))l.push('• *Mensaje de buenos deseos:* '+v('deseos'));
  location.href='https://wa.me/5492236960771?text='+encodeURIComponent(l.join('\n'))};
+
+// ventana con los datos del regalo
+const dr=$('cuentaRegalo');
+$('verCuenta').onclick=()=>dr.showModal();
+$('cerrarRegalo').onclick=()=>dr.close();
+dr.onclick=e=>{if(e.target===dr){const q=dr.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom)dr.close()}};
+dr.querySelectorAll('.copiar').forEach(b=>{const txt=b.textContent;b.onclick=async()=>{const d=b.previousElementSibling;
+ try{await navigator.clipboard.writeText(d.textContent);b.textContent='¡Copiado!'}
+ catch{getSelection().selectAllChildren(d);b.textContent='Mantené presionado para copiar'}
+ setTimeout(()=>b.textContent=txt,2000)}});
 
 // aparición al bajar
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');io.unobserve(e.target)}}),{threshold:.12});
